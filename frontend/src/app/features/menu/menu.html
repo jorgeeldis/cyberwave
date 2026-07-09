@@ -1,0 +1,61 @@
+<section class="menu-root">
+    <div class="container text-center">
+        <div class="row justify-content-md-center">
+            <div class="col">
+                <div class="sidebar">
+                    <div class="card-sidebar" *ngFor="let section of sections">
+                        <button [class.active]="selectedSection() === section" (click)="sectionChosen(section)">
+                            {{section}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col" >
+                <div class="grid" #gridCol>
+                    <div class="card" *ngFor="let item of items()">
+                        <div class="image" style="background-image: url('/menuitems/{{item.id}}.png')">
+                        </div>
+                        <h2 class="title">{{ item.name }}</h2>
+                        <p class="subtitle">{{ item.description }}</p>
+                        <div class="bottom">
+                            <span class="price">${{ item.price }}</span>
+                            <button [class.added]="isRecentlyAdded(item.id)" (click)="addToCart(item)">
+                                {{ isRecentlyAdded(item.id) ? 'DONE' : '+' }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="floating-action-btn" style="right: 94px" aria-label="Cart" (click)="goToCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="badge badge-warning" id="lblCartCount">{{ cartService.items().length }}</span>
+        </button>
+        <button class="floating-action-btn" style="right: 24px" aria-label="User" (click)="openModal()">
+            <i class="fa-solid fa-user"></i>
+        </button>
+        @if (showModal()) {
+        <div class="modal-overlay" (click)="closeModal()">
+            <div class="modal-content" (click)="$event.stopPropagation()">
+                <p class="modal-label">STAFF ACCESS</p>
+                <div class="code-display">
+                    <span *ngFor="let i of [0,1,2,3]" class="code-dot" [class.filled]="i < code[0].length"></span>
+                </div>
+                <div class="keypad">
+                    <button class="keypad__key" (click)="codeStaff('1')">1</button>
+                    <button class="keypad__key" (click)="codeStaff('2')">2</button>
+                    <button class="keypad__key" (click)="codeStaff('3')">3</button>
+                    <button class="keypad__key" (click)="codeStaff('4')">4</button>
+                    <button class="keypad__key" (click)="codeStaff('5')">5</button>
+                    <button class="keypad__key" (click)="codeStaff('6')">6</button>
+                    <button class="keypad__key" (click)="codeStaff('7')">7</button>
+                    <button class="keypad__key" (click)="codeStaff('8')">8</button>
+                    <button class="keypad__key" (click)="codeStaff('9')">9</button>
+                    <button class="keypad__key keypad__key--zero" (click)="codeStaff('0')">0</button>
+                    <button class="keypad__key keypad__key--back" (click)="backspace()">⌫</button>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,39 @@
+# Python Byte-compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment (update folder name if yours is different like 'env')
+venv/
+.venv/
+env/
+ENV/
+
+# Django-specific files
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+/static/
+
+# Environment variables and secrets
+.env
+.secrets
+
+# Testing and Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# IDE and Code Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

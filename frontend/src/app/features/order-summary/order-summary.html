@@ -1,0 +1,45 @@
+<section class="cart-root">
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <div class="cart-panel">
+
+        <div class="cart-header">
+            <h2 class="title">Order Summary</h2>
+        </div>
+
+        <div class="cart-items" #gridCol>
+            <ng-container *ngIf="cartService.items().length > 0; else emptyCart">
+                <div class="cart-item" *ngFor="let entry of cartService.items()">
+                    <div class="item-info">
+                        <span class="item-name">{{ entry.item.name }}</span>
+                        <span class="item-desc">{{ entry.item.description }}</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="item-price">${{ (entry.item.price * entry.quantity) | number:'1.2-2' }}</span>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-template #emptyCart>
+                <p class="empty-msg">Your cart is empty.</p>
+            </ng-template>
+        </div>
+
+        <div class="cart-footer">
+            <div class="subtotal-row">
+                <span class="subtotal-label">SUBTOTAL</span>
+                <span class="subtotal-value">${{ cartService.total() | number:'1.2-2' }}</span>
+                <span class="subtotal-label">TAX</span>
+                <span class="subtotal-value">${{ (cartService.total()*0.1) | number:'1.2-2' }}</span>
+            </div>
+            <div class="subtotal-row">
+                <span class="subtotal-label">TOTAL</span>
+                <span class="subtotal-value">${{ (cartService.total() * 1.1) | number:'1.2-2' }}</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn-secondary" (click)="goToCart()">← GO BACK</button>
+                <button class="btn-primary" [disabled]="cartService.count() === 0" (click)="completeOrder()">COMPLETE →</button>
+            </div>
+        </div>
+
+    </div>
+</section>

@@ -1,0 +1,46 @@
+<section class="cart-root">
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <div class="cart-panel">
+
+        <div class="cart-header">
+            <h2 class="title">CART</h2>
+            <span class="cart-badge">{{ cartService.count() }}</span>
+        </div>
+
+        <div class="cart-items" #gridCol>
+            <ng-container *ngIf="cartService.items().length > 0; else emptyCart">
+                <div class="cart-item" *ngFor="let entry of cartService.items()">
+                    <div class="item-info">
+                        <span class="item-name">{{ entry.item.name }}</span>
+                        <span class="item-desc">{{ entry.item.description }}</span>
+                    </div>
+                    <div class="item-right">
+                        <span class="item-price">${{ (entry.item.price * entry.quantity) | number:'1.2-2' }}</span>
+                        <div class="qty-controls">
+                            <button class="qty-btn" (click)="cartService.updateQuantity(entry.item.id, entry.quantity - 1)">−</button>
+                            <span class="qty-value">{{ entry.quantity }}</span>
+                            <button class="qty-btn" (click)="cartService.updateQuantity(entry.item.id, entry.quantity + 1)">+</button>
+                            <button class="remove-btn" (click)="remove(entry.item.id)" aria-label="Remove item">✕</button>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-template #emptyCart>
+                <p class="empty-msg">Your cart is empty.</p>
+            </ng-template>
+        </div>
+
+        <div class="cart-footer">
+            <div class="subtotal-row">
+                <span class="subtotal-label">SUBTOTAL</span>
+                <span class="subtotal-value">${{ cartService.total() | number:'1.2-2' }}</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn-secondary" (click)="goToMenu()">← GO BACK</button>
+                <button class="btn-primary" [disabled]="cartService.count() === 0" (click)="goToOrder()">PROCEED →</button>
+            </div>
+        </div>
+
+    </div>
+</section>

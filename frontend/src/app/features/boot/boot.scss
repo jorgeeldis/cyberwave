@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* Design tokens */
+$bg: #000000;
+$cyan: #00FFFF;
+$neon-green: #00FF88;
+$magenta: #FF00FF;
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  background: $bg;
+  color: $cyan;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  pointer-events: auto; /* allow root to receive nothing, children disabled below */
+}
+
+.boot-root {
+  /* overlay the entire viewport to avoid parent padding/margins showing through */
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: $bg;
+  z-index: 9999;
+}
+
+/* disable interactions inside the screen */
+.boot-root, .boot-root * {
+  pointer-events: none;
+}
+
+.content {
+  z-index: 20;
+  text-align: center;
+  animation: fadeIn 900ms ease-out 150ms both;
+}
+
+.title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: clamp(4rem, 5vw, 4rem);
+  letter-spacing: 0.06em;
+  color: $cyan;
+  text-transform: uppercase;
+  margin: 0 0 0 0;
+  line-height: 1.02;
+  text-shadow: 0 0 8px rgba($cyan,0.35), 0 0 22px rgba($magenta,0.12), 0 0 40px rgba($cyan,0.12);
+  animation: flicker 3s linear infinite, glitch 5s steps(6,end) infinite;
+}
+
+.subtitle {
+  font-family: 'Orbitron', sans-serif;
+  color: color-mix(in srgb, $cyan 60%, black 40%);
+  font-size: clamp(2rem, 1.8vw, 1.1rem);
+  margin: 0 0 1.5rem 0;
+  opacity: 0.95;
+}
+
+.loader {
+  margin-top: 1rem;
+}
+
+/* horizontal bars */
+.bars {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.bars span {
+  display: inline-block;
+  width: 18px;
+  height: 6px;
+  background: linear-gradient(90deg, $cyan, $neon-green);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba($cyan,0.45);
+  transform-origin: left center;
+  animation: barWave 1s ease-in-out infinite;
+}
+
+.bars span:nth-child(2) { animation-delay: 0.12s; }
+.bars span:nth-child(3) { animation-delay: 0.24s; }
+.bars span:nth-child(4) { animation-delay: 0.36s; }
+.bars span:nth-child(5) { animation-delay: 0.48s; }
+
+@keyframes barWave {
+  0%,100% { transform: scaleX(0.25); opacity: 0.35; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+
+/* blinking dots */
+.dots { display: flex; gap: 8px; justify-content:center }
+.dots i {
+  width: 8px; height: 8px; border-radius: 50%; background: $cyan; box-shadow: 0 0 10px rgba($cyan,0.7);
+  opacity: 0.9; transform: translateY(0);
+  animation: dotBlink 1s infinite linear;
+}
+.dots i:nth-child(2) { animation-delay: 0.12s }
+.dots i:nth-child(3) { animation-delay: 0.24s }
+
+@keyframes dotBlink {
+  0% { opacity: 0.2; transform: translateY(0.5px); filter: blur(0.2px); }
+  50% { opacity: 1; transform: translateY(-2px); filter: blur(0); }
+  100% { opacity: 0.2; transform: translateY(0.5px); }
+}
+
+/* scanline + grid background */
+.scanlines {
+  pointer-events: none;
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px),
+    radial-gradient(ellipse at center, rgba(0,255,136,0.02), rgba(0,0,0,0) 40%);
+  background-size: 100% 3px, 3px 100%, cover;
+  animation: scan 6s linear infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes scan {
+  0% { transform: translateY(0); opacity: 0.8 }
+  50% { opacity: 0.95 }
+  100% { transform: translateY(-30px); opacity: 0.8 }
+}
+
+/* subtle flicker + glitch */
+@keyframes flicker {
+  0% { opacity: 0.98 }
+  5% { opacity: 0.6 }
+  10% { opacity: 0.98 }
+  30% { opacity: 0.95 }
+  35% { opacity: 0.5 }
+  60% { opacity: 0.98 }
+  100% { opacity: 1 }
+}
+
+@keyframes glitch {
+  0% { text-shadow: 0 0 8px rgba($cyan,0.35); transform:none }
+  20% { transform: translateX(0.5px); text-shadow: -2px 0 8px rgba($magenta,0.15), 2px 0 8px rgba($cyan,0.12) }
+  40% { transform: translateX(-0.5px); text-shadow: 2px 0 10px rgba($magenta,0.12) }
+  60% { transform: translateX(0.3px) skewX(-0.4deg) }
+  80% { transform: translateX(-0.4px) skewX(0.6deg) }
+  100% { transform:none }
+}
+
+/* fade in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.995) }
+  to { opacity: 1; transform: translateY(0) scale(1) }
+}
+
+/* small responsiveness */
+@media (min-width:1200px) {
+  .title { font-size: 4.2rem }
+}

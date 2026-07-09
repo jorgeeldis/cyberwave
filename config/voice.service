@@ -1,0 +1,13 @@
+[Unit]
+Description=CyberWave Voice Recognition
+After=network.target sound.target cyberpunk.service
+
+[Service]
+User=admin
+WorkingDirectory=/home/admin/cyberwave
+ExecStart=/home/admin/cyberwave/backend/venv/bin/python voice_recognition.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

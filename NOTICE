@@ -1,0 +1,16 @@
+CYBERWAVE — Third-Party Asset Notice
+
+The image and audio files included in frontend/public/ are NOT covered by
+the CC BY-NC 4.0 license that governs the source code of this project.
+
+These assets are sourced from third-party platforms under their own licenses:
+
+  Images  — Canva (canva.com)
+            License: https://www.canva.com/policies/content-license-agreement/
+
+  Sounds  — Pixabay (pixabay.com)
+            License: https://pixabay.com/service/license-summary/
+
+You may NOT redistribute, sell, or sublicense these assets. If you fork or
+replicate this project, you must obtain your own assets under the applicable
+platform licenses and replace the ones included here.

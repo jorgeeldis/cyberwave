@@ -1,0 +1,52 @@
+<section class="boot-root">
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h1 class="title">Post-Dine Review</h1>
+            <p class="subtitle">How was your dining experience?</p>
+        </div>
+
+        <div class="panel-body">
+            <p class="section-label">ORDER NUMBER</p>
+            <div class="order-display">{{ orderCode || '—' }}</div>
+            <div class="keypad">
+                <button class="keypad__key" (click)="appendDigit('1')">1</button>
+                <button class="keypad__key" (click)="appendDigit('2')">2</button>
+                <button class="keypad__key" (click)="appendDigit('3')">3</button>
+                <button class="keypad__key" (click)="appendDigit('4')">4</button>
+                <button class="keypad__key" (click)="appendDigit('5')">5</button>
+                <button class="keypad__key" (click)="appendDigit('6')">6</button>
+                <button class="keypad__key" (click)="appendDigit('7')">7</button>
+                <button class="keypad__key" (click)="appendDigit('8')">8</button>
+                <button class="keypad__key" (click)="appendDigit('9')">9</button>
+                <button class="keypad__key keypad__key--empty"></button>
+                <button class="keypad__key keypad__key--zero" (click)="appendDigit('0')">0</button>
+                <button class="keypad__key keypad__key--back" (click)="backspace()">⌫</button>
+            </div>
+        </div>
+
+        @if (!ratingSubmitted) {
+            <div class="panel-footer">
+                <p class="section-label">RATING</p>
+                <div class="rating-row">
+                    <ngb-rating [(rate)]="currentRate" [max]="5">
+                        <ng-template let-fill="fill">
+                            <span class="star" [class.filled]="fill === 100">★</span>
+                        </ng-template>
+                    </ngb-rating>
+                    <button class="btn-submit" [disabled]="currentRate === 0 || orderCode.length === 0" (click)="submitRating()">
+                        SUBMIT
+                    </button>
+                </div>
+            </div>
+        } @else {
+            <div class="panel-footer rating-done">
+                <span class="check-small">✓</span>
+                <span>Thanks for your feedback!</span>
+            </div>
+        }
+
+    </div>
+</section>

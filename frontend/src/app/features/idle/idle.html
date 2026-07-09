@@ -1,0 +1,33 @@
+<section class="idle-root">
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <div class="content" role="region" aria-label="Idle screen">
+        <img [src]="currentImage()" [class.glitching]="isGlitching()" class="idle-image" alt="Promo">
+        
+    </div>
+    @if (isPresence()) {
+    <button class="button" (click)="goToMenu()">Order Now!</button>
+    }
+    <button class="arrow arrow-back" aria-label="Go back" (click)="previousImage()"></button>
+    <button class="arrow arrow-forward" aria-label="Go forward" (click)="nextImage()"></button>
+
+    @if (!isPresence()) {
+        <div class="modal-overlay" (click)="closeModal()">
+            <div class="presence-modal" (click)="$event.stopPropagation()">
+                <div class="presence-icon">
+                    <i class="fa-solid fa-eye"></i>
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-ring pulse-ring--outer"></div>
+                </div>
+                <p class="presence-label">PRESENCE DETECTED</p>
+                <h2 class="presence-title">Welcome!</h2>
+                <img *ngIf="imageSrc()" [src]="imageSrc()" alt="Detected person" class="presence-snapshot">
+                <p class="presence-sub">Ready to place your order?</p>
+                <div class="presence-actions">
+                    <button class="btn-browse" (click)="closeModal()">KEEP BROWSING</button>
+                    <button class="btn-order" (click)="goToMenu()">ORDER NOW →</button>
+                </div>
+            </div>
+        </div>
+        }
+</section>

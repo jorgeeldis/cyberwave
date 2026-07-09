@@ -1,0 +1,72 @@
+<section class="order-root">
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <div class="order-panel">
+
+        <div class="order-header">
+            <div class="success-icon">
+                <span class="check">✓</span>
+                <div class="pulse-ring"></div>
+            </div>
+            <div>
+                <h2 class="title">THANKS! ORDER PLACED</h2>
+                <p class="subtitle">Your order is being prepared</p>
+            </div>
+        </div>
+
+        <div class="order-body">
+
+
+            <div class="order-number-block">
+                <span class="order-label">ORDER NUMBER</span>
+                <span class="order-number">{{orderNumber}}</span>
+            </div>
+
+            <div class="desk-block">
+                <i class="fa-solid fa-chair"></i>
+                <span>Please sit at <strong>Desk #{{tableNumber}}</strong></span>
+            </div>
+        </div>
+
+        <div class="order-footer">
+
+            <div class="meta-row">
+                <div class="meta-item">
+                    <span class="meta-label">EST. READY TIME</span>
+                    <span class="meta-value">30 MIN</span>
+                </div>
+                <div class="meta-divider"></div>
+                <div class="meta-item">
+                    <span class="meta-label">STATUS</span>
+                    <span class="meta-value status-preparing">{{status}}</span>
+                </div>
+            </div>
+
+            <div class="rating-section" *ngIf="!ratingSubmitted">
+                <div class="meta-row">
+                    <div class="meta-item">
+                        <div class="start-margin">
+                            <ngb-rating [(rate)]="currentRate" [max]="5">
+                                <ng-template let-fill="fill">
+                                    <span class="star" [class.filled]="fill === 100">★</span>
+                                </ng-template>
+                            </ngb-rating>
+                        </div>
+                    </div>
+                    <div class="meta-divider"></div>
+                    <div class="meta-item">
+                        <button class="btn-rate" [disabled]="currentRate === 0" (click)="submitRating()">
+                            SUBMIT RATING
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rating-done" *ngIf="ratingSubmitted">
+                <span class="check-small">✓</span>
+                <span>Thanks for your feedback!</span>
+            </div>
+        </div>
+
+    </div>
+</section>

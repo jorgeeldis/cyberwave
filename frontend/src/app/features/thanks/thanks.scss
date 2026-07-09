@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+$bg:        #000000;
+$cyan:      #32e1e3;
+$neon-green:#00FF88;
+$panel-bg:  rgba(12, 16, 30, 0.97);
+$border:    rgba(50, 225, 227, 0.18);
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  background: $bg;
+  color: $cyan;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.thanks-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('../../../assets/background.png');
+  background-size: cover;
+  background-position: center;
+  z-index: 9999;
+}
+
+.scanlines {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+  background-size: 100% 3px, 3px 100%;
+  animation: scan 6s linear infinite;
+  mix-blend-mode: screen;
+}
+
+/* ── PANEL ───────────────────────────────── */
+.thanks-panel {
+  position: relative;
+  z-index: 1;
+  width: min(400px, 88vw);
+  background: $panel-bg;
+  border: 1px solid $border;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgba($neon-green, 0.06),
+    0 0 60px rgba($neon-green, 0.08),
+    inset 0 0 80px rgba($bg, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 52px 40px 40px;
+  text-align: center;
+  animation: fadeIn 500ms ease-out both;
+}
+
+/* ── ICON ────────────────────────────────── */
+.success-icon {
+  position: relative;
+  width: 80px;
+  height: 80px;
+
+  .check {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: $neon-green;
+    background: rgba($neon-green, 0.1);
+    border: 2px solid rgba($neon-green, 0.45);
+    border-radius: 50%;
+    text-shadow: 0 0 16px rgba($neon-green, 0.7);
+    z-index: 1;
+  }
+
+  .pulse-ring {
+    position: absolute;
+    inset: -8px;
+    border: 2px solid rgba($neon-green, 0.3);
+    border-radius: 50%;
+    animation: pulse 2s ease-out infinite;
+
+    &--outer {
+      inset: -18px;
+      border-color: rgba($neon-green, 0.15);
+      animation-delay: 0.5s;
+    }
+  }
+}
+
+/* ── TEXT ────────────────────────────────── */
+.thanks-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 2.4rem;
+  letter-spacing: 0.25em;
+  color: $neon-green;
+  text-shadow: 0 0 24px rgba($neon-green, 0.55), 0 0 48px rgba($neon-green, 0.2);
+  margin: 0;
+  animation: greenFlicker 3s linear infinite;
+}
+
+.thanks-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  color: rgba($cyan, 0.6);
+  margin: 0;
+  letter-spacing: 0.06em;
+}
+
+/* ── DIVIDER ─────────────────────────────── */
+.divider {
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, $border, transparent);
+}
+
+/* ── COUNTDOWN ───────────────────────────── */
+.countdown-bar {
+  width: 100%;
+  height: 3px;
+  background: rgba($cyan, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+
+  .countdown-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, $neon-green, $cyan);
+    transform-origin: left;
+    animation: countdown 4s linear forwards;
+  }
+}
+
+.redirect-hint {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: rgba($cyan, 0.28);
+  letter-spacing: 0.1em;
+  margin: 0;
+  text-transform: uppercase;
+  animation: flicker 4s linear infinite;
+}
+
+/* ── ANIMATIONS ──────────────────────────── */
+@keyframes pulse {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  70%  { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes countdown {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+@keyframes scan {
+  0%   { transform: translateY(0);     opacity: 0.8; }
+  50%  {                               opacity: 0.95; }
+  100% { transform: translateY(-30px); opacity: 0.8; }
+}
+
+@keyframes flicker {
+  0%   { opacity: 0.98 }
+  5%   { opacity: 0.5 }
+  10%  { opacity: 0.98 }
+  35%  { opacity: 0.6 }
+  60%  { opacity: 0.98 }
+  100% { opacity: 1 }
+}
+
+@keyframes greenFlicker {
+  0%   { opacity: 1 }
+  8%   { opacity: 0.7 }
+  12%  { opacity: 1 }
+  40%  { opacity: 0.85 }
+  100% { opacity: 1 }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}

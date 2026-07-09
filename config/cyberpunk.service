@@ -1,0 +1,14 @@
+[Unit]
+Description=CyberWave Django/Daphne backend
+After=network.target
+
+[Service]
+User=admin
+WorkingDirectory=/home/admin/cyberwave/backend
+ExecStart=/home/admin/cyberwave/backend/venv/bin/daphne -b 127.0.0.1 -p 8000 core.asgi:application
+Restart=always
+RestartSec=5
+EnvironmentFile=/home/admin/cyberwave/backend/.env
+
+[Install]
+WantedBy=multi-user.target

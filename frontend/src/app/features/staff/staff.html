@@ -1,0 +1,213 @@
+<section class="menu-root">
+    <div class="container text-center">
+        <div class="row justify-content-md-center">
+            <div class="col">
+                <div class="sidebar">
+                    <div class="card-sidebar" *ngFor="let section of sections">
+                        <button [class.active]="selectedSection() === section" (click)="sectionChosen(section)">
+                            {{section}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="grid">
+                    <div class="card">
+                        <h2 class="title">{{currentSection}}</h2>
+                        @if (currentSection == "Orders") {
+                        <div class="orders-list">
+                            <div class="order-card" *ngFor="let order of orders()">
+                                <div class="order-card-header">
+                                    <span class="order-id">#{{ order.id }}</span>
+                                    <span class="order-status" [ngClass]="'status-' + order.status">
+                                        {{ order.status.replace('_', ' ').toUpperCase() }}
+                                    </span>
+                                    <button (click)="openModal(order.id)">Update Status</button>
+                                </div>
+                                <div class="order-card-meta">
+                                    <span class="meta-chip">
+                                        <i class="fa-solid fa-chair"></i> Table {{ order.table_number }}
+                                    </span>
+                                    <span class="meta-chip">
+                                        <i
+                                            [class]="'fa-solid fa-' + (order.interaction_mode === 'touch' ? 'hand-pointer' : 'microphone')"></i>
+                                        {{ order.interaction_mode | titlecase }}
+                                    </span>
+                                    <span class="meta-chip">
+                                        <i class="fa-regular fa-clock"></i>
+                                        {{ order.timestamp | date:'MMM d · h:mm a' }}
+                                    </span>
+                                </div>
+                                <div class="order-items-list">
+                                    <div class="order-item-row" *ngFor="let entry of order.order_items">
+                                        <span class="order-item-name">{{ entry.menu_item.name }}</span>
+                                        <span class="order-item-qty">×{{ entry.quantity }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="empty-orders" *ngIf="orders().length === 0">Loading...</p>
+                        </div>
+                        }
+
+                        @if (currentSection == "Tables") {
+                        <div class="grid-tables">
+                            <div class="card-tables" *ngFor="let table of tables"
+                                [class.table-occupied]="getOrder(table)" [class.table-available]="!getOrder(table)">
+                                <div class="table-header">
+                                    <i class="fa-solid fa-chair table-icon"></i>
+                                    <span class="table-number">{{ table }}</span>
+                                </div>
+                                <ng-container *ngIf="getOrder(table) as order; else available">
+                                    <span class="table-order-id">Order #{{ order.id }}</span>
+                                    <span class="order-status" [ngClass]="'status-' + order.status">
+                                        {{ order.status.replace('_', ' ').toUpperCase() }}
+                                    </span>
+                                </ng-container>
+                                <ng-template #available>
+                                    <span class="table-free-badge">AVAILABLE</span>
+                                </ng-template>
+                            </div>
+                        </div>
+                        }
+
+                        @if (currentSection == "Menu") {
+                        <div class="orders-list">
+                            <div class="order-card" *ngFor="let item of items()">
+                                <div class="image" style="background-image: url('/menuitems/{{item.id}}.png')">
+                                </div>
+                                <h2 class="title">{{ item.name }}</h2>
+                                <p class="subtitle">{{ item.description }}</p>
+                                <div class="bottom">
+                                    <span class="price">${{ item.price }}</span>
+                                </div>
+                            </div>
+                            <p class="empty-orders" *ngIf="orders().length === 0">Loading...</p>
+                        </div>
+                        }
+
+                        @if (currentSection == "Analytics") {
+                            @if (analytics()) {
+                            <div class="analytics-grid">
+
+                                <div class="stat-card">
+                                    <span class="stat-label">ACTIVE ORDERS</span>
+                                    <span class="stat-value stat-value--green">{{ analytics().active_orders }}</span>
+                                    <span class="stat-sub">currently in progress</span>
+                                </div>
+
+                                <div class="stat-card">
+                                    <span class="stat-label">TOTAL ORDERS</span>
+                                    <span class="stat-value">{{ analytics().total_orders }}</span>
+                                    <span class="stat-sub">all time</span>
+                                </div>
+
+                                <div class="stat-card stat-card--wide">
+                                    <span class="stat-label">TOTAL INCOME</span>
+                                    <span class="stat-value stat-value--income">${{ analytics().total_income | number:'1.2-2' }}</span>
+                                </div>
+
+                                <div class="stat-card stat-card--wide">
+                                    <span class="stat-label">TOP ITEMS</span>
+                                    <div class="popular-list">
+                                        <div class="popular-item" *ngFor="let item of analytics().popular_items; let i = index">
+                                            <span class="popular-rank">#{{ i + 1 }}</span>
+                                            <span class="popular-name">{{ item.menu_item__name }}</span>
+                                            <span class="popular-qty">{{ item.total_qty }} sold</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <span class="stat-label">PRE-DINE RATING</span>
+                                    <span class="stat-value stat-value--green">
+                                        {{ getReview('pre_dine')?.avg_rating | number:'1.1-1' }} ★
+                                    </span>
+                                    <span class="stat-sub">{{ getReview('pre_dine')?.count }} reviews</span>
+                                </div>
+
+                                <div class="stat-card">
+                                    <span class="stat-label">POST-DINE RATING</span>
+                                    <span class="stat-value stat-value--green">
+                                        {{ getReview('post_dine')?.avg_rating | number:'1.1-1' }} ★
+                                    </span>
+                                    <span class="stat-sub">{{ getReview('post_dine')?.count }} reviews</span>
+                                </div>
+
+                                <div class="stat-card stat-card--wide">
+                                    <span class="stat-label">PEAK HOURS</span>
+                                    <div class="peak-bars">
+                                        <div class="peak-row" *ngFor="let slot of peakSlots()">
+                                            <span class="peak-label">{{ slot.label }}</span>
+                                            <div class="peak-track">
+                                                <div class="peak-fill" [style.width.%]="slot.pct"></div>
+                                            </div>
+                                            <span class="peak-count">{{ slot.count }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card stat-card--wide">
+                                    <span class="stat-label">INTERACTION MODE</span>
+                                    <div class="interaction-bar">
+                                        <div class="interaction-fill interaction-fill--touch"
+                                            [style.flex]="getInteractionCount('touch')"></div>
+                                        <div class="interaction-fill interaction-fill--voice"
+                                            [style.flex]="getInteractionCount('voice')"></div>
+                                    </div>
+                                    <div class="interaction-legend">
+                                        <span class="legend-touch">
+                                            <i class="fa-solid fa-hand-pointer"></i>
+                                            Touch — {{ getInteractionPct('touch') }}%
+                                        </span>
+                                        <span class="legend-voice">
+                                            <i class="fa-solid fa-microphone"></i>
+                                            Voice — {{ getInteractionPct('voice') }}%
+                                        </span>
+                                    </div>
+                                </div>
+
+                            </div>
+                            } @else {
+                            <p class="empty-orders">Loading analytics...</p>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="floating-action-btn" style="right: 24px" aria-label="User" (click)="goToMenu()">
+            <i class="fa-solid fa-house"></i>
+        </button>
+    </div>
+
+    @if (showModal()) {
+    <div class="modal-overlay" (click)="closeModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <p class="modal-label">UPDATE STATUS</p>
+            <p class="modal-order-id">Order #{{ selectedOrderId() }}</p>
+            <div class="status-btn-grid">
+                <button class="status-btn status-btn--waiting" [class.selected]="pendingStatus() === 'waiting'"
+                    (click)="selectStatus('waiting')">Waiting</button>
+                <button class="status-btn status-btn--preparing" [class.selected]="pendingStatus() === 'preparing'"
+                    (click)="selectStatus('preparing')">Preparing</button>
+                <button class="status-btn status-btn--ready" [class.selected]="pendingStatus() === 'ready'"
+                    (click)="selectStatus('ready')">Ready</button>
+                <button class="status-btn status-btn--delivered" [class.selected]="pendingStatus() === 'delivered'"
+                    (click)="selectStatus('delivered')">Delivered</button>
+                <button class="status-btn status-btn--payment_pending"
+                    [class.selected]="pendingStatus() === 'payment_pending'"
+                    (click)="selectStatus('payment_pending')">Payment</button>
+                <button class="status-btn status-btn--completed" [class.selected]="pendingStatus() === 'completed'"
+                    (click)="selectStatus('completed')">Completed</button>
+                <button class="status-btn status-btn--cancelled" [class.selected]="pendingStatus() === 'cancelled'"
+                    (click)="selectStatus('cancelled')">Cancelled</button>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel-modal" (click)="closeModal()">CANCEL</button>
+                <button class="btn-apply-modal" [disabled]="pendingStatus() === null"
+                    (click)="applySettings()">APPLY</button>
+            </div>
+        </div>
+    </div>
+    }
+</section>
