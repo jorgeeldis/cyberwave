@@ -245,4 +245,4 @@ The default staff dashboard PIN is `1234` — change it immediately via the Sett
 
 **Images & Sounds** — Assets in `frontend/public/` are sourced from Canva and Pixabay under their own licenses and are not covered by CC BY-NC 4.0. See [NOTICE](NOTICE) for details. If you fork this project, replace these assets with your own.
 
-Copyright (c) 2025 Jorge Gonzalez (jorgeeldis)
+Copyright (c) 2026 Jorge Gonzalez (jorgeeldis)
